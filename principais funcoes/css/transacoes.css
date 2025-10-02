@@ -1,0 +1,312 @@
+/* ESTILIZAÇÃO DAS TRANSACOES */
+
+
+body {
+  height: 120vh;
+  font-family: arial;
+  background-color: #336c77;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  justify-content: center;
+  align-items: center;
+}
+
+table {
+  width: 50%;
+  height: 40%;
+  text-align: center;
+  background-color: white;
+}
+table,
+th,
+td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+
+th,
+.texto_cor {
+  color: #336c77;
+}
+
+.ganhos {
+  color: #64ba5f;
+}
+.gastos {
+  color: #9a3127;
+}
+
+button{
+  border-radius: 0px;
+  padding: 5px;
+  background-color: #173b42;
+  color: white;
+  font-size: 18px;
+  width: 250px;
+  outline: none;
+  border: none;
+  height: 40px;
+}
+
+
+.add_transacoes {
+  position: absolute;
+  top: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  background-color: #23535d;
+  width: 350px;
+  height: 350px;
+  border-radius: 5px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.AnimacaoEntra {
+  animation: fadeInUp 0.2s forwards;
+}
+
+.AnimacaoSai {
+  animation: fadeOutDown 0.2s forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+.add_categoria {
+  position: absolute;
+  top: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  background-color: #23535d;
+  width: 500px;
+  height: 115px;
+  border-radius: 5px;
+  opacity: 0;
+  pointer-events: none;
+}
+.conteudo_principal_categoria {
+  display: flex;
+  height: 40px;
+}
+.conteudo_principal_categoria .span {
+  font-size: 25px;
+}
+.conteudo_principal_categoria input {
+  height: 20px;
+  padding: 5px;
+  text-transform: uppercase;
+}
+.transacoes_botoesCat {
+  display: flex;
+  align-items: end;
+  justify-content: right;
+  width: 100%;
+}
+.transacoes_botoesCat .transacoes_botoes_sent {
+  margin-right: 13%;
+  width: 54%;
+}
+.transacoes_botoesCat button {
+  height: 30px;
+}
+
+.AnimacaoCatEntra {
+  animation: fadeInUp 0.2s forwards;
+}
+
+.AnimacaoCatSai {
+  animation: fadeOutDown 0.2s forwards;
+}
+
+tr.pendentes td {
+  color: #d4aa00;  
+  font-weight: bold;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+.add_transacoes .conteudo_principal {
+  display: flex;
+  align-items: center;
+}
+
+.section {
+  color: white;
+}
+.section input {
+  margin-bottom: 30px;
+  font-size: 18px;
+  width: 95%;
+  background-color: #3b757f;
+  border: none;
+  outline: none;
+  color: white;
+}
+.section div {
+  font-size: 20px;
+  margin-bottom: 30px;
+  margin-right: 32px;
+}
+.section select {
+  font-size: 18px;
+  padding: 2px;
+  margin-bottom: 30px;
+  width: 95%;
+  color: white;
+  background-color: #3b757f;
+  outline: none;
+  border: none;
+}
+
+.transacoes_botoes {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  width: 100%;
+}
+.transacoes_botoes_sent {
+  display: flex;
+  justify-content: right;
+  font-size: 15px;
+  width: 97%;
+  gap: 25px;
+}
+
+.transacoes_botoes button {
+  width: 40%;
+  height: 30px;
+}
+
+.transacoes_botoes-categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  width: 97%;
+  font-size: 13px;
+  margin-bottom: 30px;
+  margin-top: -15px;
+}
+.transacoes_botoes-categoria button {
+  font-size: 14px;
+  width: 40%;
+  height: 25px;
+}
+
+.colunaEditarBotao {
+  text-align: center;
+  max-width: 50px;
+  color: #336c77;
+  font-size: 18px;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  background-color: #00000012;
+}
+
+.listaTransacoes td.acoes {
+  text-align: center;
+  max-width: 40px;
+}
+.listaTransacoes button.mais {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: black;
+  max-width: 40px;
+}
+
+#cartaoEditar {
+  display: none;
+}
+
+.alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 2000;
+}
+
+.alert-card {
+  background-color: #23535d;
+  color: white;
+  padding: 20px 30px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 250px;
+  font-size: 16px;
+}
+
+.alert-card button {
+  margin-top: 15px;
+  padding: 5px 15px;
+  background-color: #2e616c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

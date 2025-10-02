@@ -1,0 +1,167 @@
+/* ESTILIZAÇÃO DO RELATÓRIO */
+
+
+/* Estilo geral do body */
+body {
+  font-family: Arial, sans-serif; /* Define a fonte padrão da página */
+  background-color: #336c77;      /* Fundo azul esverdeado */
+  overflow-y: hidden;             /* Remove barra de rolagem vertical */
+}
+
+/* Estilo do título principal <h1> */
+h1 {
+  text-align: center;    /* Centraliza o texto */
+  color: white;          /* Cor do texto */
+  margin-bottom: 30px;   /* Espaço abaixo do título */
+  margin-top: 50px;      /* Espaço acima do título */
+}
+
+/* Container principal que segura os cartões */
+.container {
+  display: flex;           /* Usa flexbox */
+  flex-wrap: wrap;         /* Permite que os itens quebrem linha se necessário */
+  gap: 20px;               /* Espaçamento entre os cartões */
+  justify-content: center; /* Centraliza horizontalmente os cartões */
+}
+
+/* Estilo de cada cartão individual */
+.cartao {
+  background: #fff;                      /* Fundo branco */
+  border-radius: 12px;                   /* Bordas arredondadas */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Sombra leve */
+  width: 300px;                          /* Largura fixa */
+  padding: 20px;                         /* Espaçamento interno */
+  text-align: center;                     /* Centraliza o texto interno */
+  transition: transform 0.2s;            /* Transição suave para efeitos de hover */
+}
+
+/* Efeito hover nos cartões */
+.cartao:hover {
+  transform: translateY(-5px); /* Levanta o cartão levemente ao passar o mouse */
+}
+
+/* Estilo do título dentro do cartão */
+.cartao h3 {
+  margin: 10px 0; /* Margem superior e inferior */
+}
+
+/* Botão para PDF dentro do cartão */
+.btnPdf {
+  padding: 10px 20px;          /* Espaçamento interno */
+  background: #4caf50;         /* Fundo verde */
+  color: white;                /* Cor do texto */
+  border: none;                /* Remove borda padrão */
+  border-radius: 6px;          /* Bordas arredondadas */
+  cursor: pointer;             /* Cursor de clique */
+  margin-top: 10px;            /* Espaço acima do botão */
+  font-weight: bold;           /* Texto em negrito */
+  transition: background 0.3s; /* Transição suave para mudança de cor */
+}
+
+/* Efeito hover do botão PDF */
+.btnPdf:hover {
+  background: #45a049; /* Verde mais escuro ao passar o mouse */
+}
+
+/* Overlay do modal (fundo escuro quando modal aberto) */
+#modalOverlay {
+  display: none;                   /* Inicialmente escondido */
+  position: fixed;                 /* Fica fixo na tela */
+  top: 0;                          /* Topo da tela */
+  left: 0;                         /* Lado esquerdo da tela */
+  width: 100%;                     /* Ocupa toda largura */
+  height: 100%;                    /* Ocupa toda altura */
+  background: rgba(0, 0, 0, 0.6); /* Fundo semi-transparente */
+  justify-content: center;         /* Centraliza horizontalmente o modal */
+  align-items: center;             /* Centraliza verticalmente o modal */
+  z-index: 1000;                   /* Fica acima de outros elementos */
+  animation: fadeIn 0.3s ease-in-out; /* Animação de fade-in */
+}
+
+/* Conteúdo do modal */
+#modalContent {
+  background: #fff;                     /* Fundo branco */
+  padding: 30px;                        /* Espaçamento interno */
+  width: 80%;                            /* Largura relativa */
+  max-width: 900px;                      /* Largura máxima */
+  max-height: 90%;                       /* Altura máxima relativa à tela */
+  overflow-y: auto;                      /* Barra de rolagem vertical se necessário */
+  border-radius: 16px;                   /* Bordas arredondadas */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); /* Sombra mais intensa */
+  position: relative;                     /* Para posicionar elementos internos */
+  animation: slideIn 0.3s ease-out;      /* Animação de entrada */
+}
+
+/* Título dentro do modal */
+#modalContent h2 {
+  text-align: center;  /* Centraliza o título */
+  margin-bottom: 20px; /* Espaço abaixo */
+  font-size: 28px;     /* Tamanho da fonte */
+  color: #333;         /* Cor do texto */
+}
+
+/* Container para botões dentro do modal */
+.modalButtons {
+  text-align: center; /* Centraliza os botões */
+  margin-top: 20px;   /* Espaço acima */
+}
+
+/* Botões dentro do modal */
+.modalButtons button {
+  margin: 0 15px;   /* Espaço lateral entre os botões */
+  font-size: 16px;  /* Tamanho da fonte */
+}
+
+/* Tabela dentro do modal */
+table {
+  width: 100%;             /* Ocupa toda largura */
+  border-collapse: collapse; /* Remove espaçamento entre células */
+  margin-bottom: 20px;      /* Espaço abaixo da tabela */
+}
+
+/* Cabeçalho e células da tabela */
+th,
+td {
+  border: 1px solid #ddd; /* Borda cinza clara */
+  padding: 8px;           /* Espaçamento interno */
+  text-align: left;        /* Alinhamento à esquerda */
+}
+
+/* Cabeçalho da tabela */
+th {
+  background: #f0f0f0; /* Fundo cinza claro */
+  color: #555;          /* Cor do texto */
+}
+
+/* Células da tabela */
+td {
+  color: #333; /* Cor do texto */
+}
+
+/* Customização da barra de rolagem dentro do modal */
+#modalContent::-webkit-scrollbar {
+  width: 10px; /* Largura da barra de rolagem */
+}
+#modalContent::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Fundo da trilha */
+  border-radius: 10px;  /* Bordas arredondadas */
+}
+#modalContent::-webkit-scrollbar-thumb {
+  background: #888;     /* Cor do “dedo” da barra de rolagem */
+  border-radius: 10px;  /* Bordas arredondadas */
+}
+#modalContent::-webkit-scrollbar-thumb:hover {
+  background: #555;     /* Cor quando passar o mouse */
+}
+
+/* Animação fade-in para overlay */
+@keyframes fadeIn {
+  from { opacity: 0; }  /* Começa transparente */
+  to { opacity: 1; }    /* Fica opaco */
+}
+
+/* Animação de slide-in para o conteúdo do modal */
+@keyframes slideIn {
+  from { transform: translateY(-50px); } /* Começa acima */
+  to { transform: translateY(0); }       /* Termina na posição normal */
+}
